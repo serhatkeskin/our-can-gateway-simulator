@@ -1,13 +1,9 @@
 #include "gateway/can.hpp"
 
 #include <iostream>
-#include <stdexcept>
-#include <string>
+#include "check.hpp"
 
 using namespace gateway;
-
-#define CHECK(expr) do { if (!(expr)) throw std::runtime_error(\
-    std::string(__FILE__) + ":" + std::to_string(__LINE__) + " " #expr); } while (false)
 
 namespace {
 constexpr auto pt = Bus::powertrain;
