@@ -17,3 +17,6 @@ if(BUILD_TESTING)
   target_link_libraries(simulation_tests PRIVATE gateway)
   add_test(NAME simulation_tests COMMAND simulation_tests)
 endif()
+
+add_executable(can-gateway src/main.cpp src/scenario.cpp src/report.cpp)
+target_link_libraries(can-gateway PRIVATE gateway)

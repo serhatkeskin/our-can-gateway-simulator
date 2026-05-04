@@ -1,0 +1,9 @@
+window_us=1000000
+# start_us,period_us,bus,id,mode,payload
+0,10000,powertrain,120,e2e:0,3930C40901
+0,20000,body,250,e2e:0,3E03
+# Mix of higher and lower priority traffic on each side.
+0,2000,powertrain,090,raw,170083AA21732840
+400,5000,powertrain,581,raw,8800AB1111320F7A
+0,2000,body,101,raw,13152719330901CA
+300,5000,body,490,raw,CAFE0011000000AA

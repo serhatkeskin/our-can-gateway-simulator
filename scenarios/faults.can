@@ -1,0 +1,15 @@
+window_us=120000
+# An initial wrap followed by damage, loss, resync, replay and a bad signal.
+0,0,powertrain,120,e2e:15,3930C40901
+10000,0,powertrain,120,e2e:0,3930C40901
+20000,0,powertrain,120,corrupt:1,3930C40901
+30000,0,powertrain,120,e2e:2,3930C40901
+40000,0,powertrain,120,e2e:3,3930C40901
+50000,0,powertrain,120,e2e:3,3930C40901
+60000,0,powertrain,120,e2e:2,3930C40901
+70000,0,powertrain,120,e2e:4,FFFF000001
+80000,0,powertrain,120,raw,1234
+90000,0,powertrain,120,e2e:5,3930C40901
+# Correct ID on the wrong bus, plus unaffected reverse route.
+0,0,body,120,e2e:0,3930C40901
+0,20000,body,250,e2e:0,2303
