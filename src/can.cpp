@@ -5,7 +5,7 @@
 
 namespace gateway {
 
-Wire encode(const Frame& frame) {
+Wire encode(const Frame &frame) {
     if (frame.id > 0x7ff || frame.data.size() > 8)
         throw std::invalid_argument("Expected a standard Classical CAN data frame");
 
@@ -32,12 +32,13 @@ Wire encode(const Frame& frame) {
     emit(0, 3); // RTR, IDE, r0
     const auto dlc = static_cast<unsigned>(frame.data.size());
     emit(dlc, 4);
-    for (Byte byte : frame.data) emit(byte, 8);
+    for (Byte byte : frame.data)
+        emit(byte, 8);
     emit(crc, 15, false);
     return {crc, stuff, 47 + 8 * dlc + stuff};
 }
 
-Byte crc8(const Bytes& data) {
+Byte crc8(const Bytes &data) {
     Byte crc = 0xff;
     for (Byte byte : data) {
         crc ^= byte;
@@ -48,14 +49,16 @@ Byte crc8(const Bytes& data) {
 }
 
 namespace {
-Byte checksum(const Frame& frame) {
+Byte checksum(const Frame &frame) {
     Bytes input{static_cast<Byte>(frame.id >> 8), static_cast<Byte>(frame.id),
                 static_cast<Byte>(frame.data.size() + 1)};
     input.insert(input.end(), frame.data.begin(), frame.data.end());
     return crc8(input);
 }
 
-Result reject(Decision decision) { return {decision, std::nullopt}; }
+Result reject(Decision decision) {
+    return {decision, std::nullopt};
+}
 } // namespace
 
 Frame protect(Frame frame, unsigned counter) {
@@ -66,23 +69,29 @@ Frame protect(Frame frame, unsigned counter) {
     return frame;
 }
 
-Result Gateway::receive(const Frame& frame, Time eof) {
+Result Gateway::receive(const Frame &frame, Time eof) {
     const bool speed = frame.bus == Bus::powertrain && frame.id == 0x120;
     const bool climate = frame.bus == Bus::body && frame.id == 0x250;
-    if (!speed && !climate) return reject(Decision::filtered);
-    const auto& data = frame.data;
-    if (data.size() != (speed ? 7u : 4u)) return reject(Decision::length);
+    if (!speed && !climate)
+        return reject(Decision::filtered);
+    const auto &data = frame.data;
+    if (data.size() != (speed ? 7u : 4u))
+        return reject(Decision::length);
     Frame prefix = frame;
     prefix.data.pop_back();
-    if (checksum(prefix) != data.back()) return reject(Decision::crc);
+    if (checksum(prefix) != data.back())
+        return reject(Decision::crc);
     const unsigned counter = prefix.data.back();
-    if (counter > 15) return reject(Decision::format);
+    if (counter > 15)
+        return reject(Decision::format);
 
-    auto& seq = speed ? speed_ : climate_;
+    auto &seq = speed ? speed_ : climate_;
     if (seq.last && eof - seq.updated < 100'000) {
         const unsigned delta = (counter + 16 - *seq.last) % 16;
-        if (delta == 0) return reject(Decision::duplicate);
-        if (delta >= 8) return reject(Decision::stale);
+        if (delta == 0)
+            return reject(Decision::duplicate);
+        if (delta >= 8)
+            return reject(Decision::stale);
         if (delta > 1) {
             seq = {counter, eof};
             return reject(Decision::gap);
@@ -96,15 +105,19 @@ Result Gateway::receive(const Frame& frame, Time eof) {
         if (centi_kph > 30000 || rpm > 9000 || data[4] > 1)
             return reject(Decision::range);
         const int deci_kph = (centi_kph + 5) / 10;
-        return {Decision::accepted, Frame{Bus::body, 0x320,
-            {static_cast<Byte>(deci_kph >> 8), static_cast<Byte>(deci_kph), data[4]}}};
+        return {Decision::accepted,
+                Frame{Bus::body,
+                      0x320,
+                      {static_cast<Byte>(deci_kph >> 8), static_cast<Byte>(deci_kph), data[4]}}};
     }
 
-    if (data[0] > 120 || data[1] > 7) return reject(Decision::range);
+    if (data[0] > 120 || data[1] > 7)
+        return reject(Decision::range);
     const auto deci_c = static_cast<std::uint16_t>((data[0] - 40) * 10);
-    return {Decision::accepted, Frame{Bus::powertrain, 0x180,
-        {static_cast<Byte>(data[1] != 0), static_cast<Byte>(deci_c),
-         static_cast<Byte>(deci_c >> 8)}}};
+    return {Decision::accepted, Frame{Bus::powertrain,
+                                      0x180,
+                                      {static_cast<Byte>(data[1] != 0), static_cast<Byte>(deci_c),
+                                       static_cast<Byte>(deci_c >> 8)}}};
 }
 
 } // namespace gateway

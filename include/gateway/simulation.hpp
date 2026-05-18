@@ -41,6 +41,6 @@ constexpr Time max_age_us = 5000;
 constexpr unsigned queue_capacity = 4;
 
 // Load is clipped to [0, window). Records include the final drain.
-Report simulate(const std::vector<Release>& traffic, Time window, bool routing);
+Report simulate(const std::vector<Release> &traffic, Time window, bool routing);
 
 } // namespace gateway

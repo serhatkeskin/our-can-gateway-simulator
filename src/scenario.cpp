@@ -18,7 +18,7 @@ Time number(std::string_view text, Time limit, int base = 10) {
     return static_cast<Time>(value);
 }
 
-void expand(const std::string& line, Scenario& scenario) {
+void expand(const std::string &line, Scenario &scenario) {
     std::istringstream row(line);
     std::string start, period, bus, id, mode, hex;
     if (!std::getline(row, start, ',') || !std::getline(row, period, ',') ||
@@ -30,8 +30,10 @@ void expand(const std::string& line, Scenario& scenario) {
     if (bus != "powertrain" && bus != "body")
         throw std::invalid_argument("Unknown bus " + bus);
     Frame input{bus == "body" ? Bus::body : Bus::powertrain,
-                static_cast<unsigned>(number(id, 0x7ff, 16)), {}};
-    if (hex == "-") hex.clear();
+                static_cast<unsigned>(number(id, 0x7ff, 16)),
+                {}};
+    if (hex == "-")
+        hex.clear();
     if (hex.size() % 2 || hex.size() > 16)
         throw std::invalid_argument("Expected up to eight whole bytes");
     for (std::size_t i = 0; i < hex.size(); i += 2)
@@ -51,41 +53,49 @@ void expand(const std::string& line, Scenario& scenario) {
         if (mode != "raw") {
             frame = protect(input, counter);
             counter = (counter + 1) % 16;
-            if (damage) frame.data.back() ^= 1;
+            if (damage)
+                frame.data.back() ^= 1;
         }
         scenario.traffic.push_back({at, std::move(frame)});
-        if (!step) break;
+        if (!step)
+            break;
     }
 }
 } // namespace
 
-Scenario read_scenario(const std::string& path) {
+Scenario read_scenario(const std::string &path) {
     std::ifstream file(path);
-    if (!file) throw std::runtime_error("Cannot open " + path);
+    if (!file)
+        throw std::runtime_error("Cannot open " + path);
     Scenario scenario{};
     std::string line;
     unsigned n = 0;
     while (std::getline(file, line)) {
         ++n;
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (line.empty() || line.front() == '#') continue;
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        if (line.empty() || line.front() == '#')
+            continue;
         try {
             if (!scenario.window) {
                 if (line.rfind("window_us=", 0) != 0)
                     throw std::invalid_argument("Expected window_us=...");
                 scenario.window = number(line.substr(10), 3'600'000'000LL);
-                if (!scenario.window) throw std::invalid_argument("Window must be positive");
+                if (!scenario.window)
+                    throw std::invalid_argument("Window must be positive");
             } else {
                 expand(line, scenario);
             }
-        } catch (const std::invalid_argument& ex) {
+        } catch (const std::invalid_argument &ex) {
             throw std::invalid_argument(path + ":" + std::to_string(n) + ": " + ex.what());
         }
     }
-    if (file.bad()) throw std::runtime_error("Read failed for " + path);
-    if (scenario.traffic.empty()) throw std::invalid_argument("No traffic in " + path);
+    if (file.bad())
+        throw std::runtime_error("Read failed for " + path);
+    if (scenario.traffic.empty())
+        throw std::invalid_argument("No traffic in " + path);
     std::stable_sort(scenario.traffic.begin(), scenario.traffic.end(),
-                     [](auto& a, auto& b) { return a.at < b.at; });
+                     [](auto &a, auto &b) { return a.at < b.at; });
     return scenario;
 }
 } // namespace gateway

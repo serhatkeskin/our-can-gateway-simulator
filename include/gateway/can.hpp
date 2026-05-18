@@ -23,8 +23,8 @@ struct Wire {
     unsigned bits; // SOF through intermission
 };
 
-Wire encode(const Frame& frame);
-Byte crc8(const Bytes& data);
+Wire encode(const Frame &frame);
+Byte crc8(const Bytes &data);
 Frame protect(Frame frame, unsigned counter);
 
 enum class Decision { filtered, length, crc, format, duplicate, stale, gap, range, accepted };
@@ -35,10 +35,10 @@ struct Result {
 };
 
 class Gateway {
-public:
-    Result receive(const Frame& frame, Time eof);
+  public:
+    Result receive(const Frame &frame, Time eof);
 
-private:
+  private:
     struct Sequence {
         std::optional<unsigned> last;
         Time updated = 0;

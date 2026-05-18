@@ -4,7 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 
-int main(int argc, char** argv) try {
+int main(int argc, char **argv) try {
     using namespace gateway;
     if (argc < 2 || argc > 3 || std::string(argv[1]) == "--help") {
         std::cout << "Usage: can-gateway SCENARIO [TRACE.csv]\n";
@@ -20,7 +20,7 @@ int main(int argc, char** argv) try {
     }
     summarize(routed, baseline, scenario.window);
     return 0;
-} catch (const std::exception& e) {
+} catch (const std::exception &e) {
     std::cerr << "can-gateway: " << e.what() << '\n';
     return 1;
 }

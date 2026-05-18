@@ -8,6 +8,9 @@ add_library(gateway src/can.cpp src/simulation.cpp)
 target_include_directories(gateway PUBLIC include)
 target_compile_features(gateway PUBLIC cxx_std_17)
 
+add_executable(can-gateway src/main.cpp src/scenario.cpp src/report.cpp)
+target_link_libraries(can-gateway PRIVATE gateway)
+
 include(CTest)
 if(BUILD_TESTING)
   add_executable(gateway_tests tests/test.cpp)
@@ -16,7 +19,7 @@ if(BUILD_TESTING)
   add_executable(simulation_tests tests/simulation.cpp)
   target_link_libraries(simulation_tests PRIVATE gateway)
   add_test(NAME simulation_tests COMMAND simulation_tests)
+  find_package(Python3 3.8 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME trace_test COMMAND ${Python3_EXECUTABLE}
+           ${CMAKE_CURRENT_SOURCE_DIR}/tests/trace_test.py $<TARGET_FILE:can-gateway>)
 endif()
-
-add_executable(can-gateway src/main.cpp src/scenario.cpp src/report.cpp)
-target_link_libraries(can-gateway PRIVATE gateway)

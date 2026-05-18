@@ -1,7 +1,7 @@
 #include "gateway/can.hpp"
 
-#include <iostream>
 #include "check.hpp"
+#include <iostream>
 
 using namespace gateway;
 
@@ -15,12 +15,12 @@ void wire_vectors() {
     // CRC from polynomial long division by 0xC599, stuffing counted on bit strings.
     auto empty = encode({pt, 0, {}});
     CHECK(empty.bits == 53 && empty.stuff_bits == 6 && empty.crc15 == 0);
-    auto mixed = encode({pt, 0x123, {0x12,0x34,0x56,0x78,0x90,0xab,0xcd,0xef}});
+    auto mixed = encode({pt, 0x123, {0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef}});
     CHECK(mixed.bits == 113 && mixed.stuff_bits == 2 && mixed.crc15 == 0x508c);
     auto zeros = encode({pt, 0x7ff, Bytes(8)});
     CHECK(zeros.bits == 126 && zeros.crc15 == 0x2a43);
     CHECK(encode({pt, 0x555, Bytes(8, 0x55)}).bits == 112);
-    CHECK(crc8({'1','2','3','4','5','6','7','8','9'}) == 0x4b);
+    CHECK(crc8({'1', '2', '3', '4', '5', '6', '7', '8', '9'}) == 0x4b);
 }
 
 void routes() {
@@ -71,7 +71,7 @@ int main() try {
     routes();
     faults();
     return 0;
-} catch (const std::exception& e) {
+} catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
     return 1;
 }
