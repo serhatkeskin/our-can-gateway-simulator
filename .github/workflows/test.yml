@@ -1,0 +1,18 @@
+name: CAN gateway tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
+      - name: Check burst diagram against trace
+        run: |
+          build/can-gateway scenarios/burst.can build/burst.csv
+          python3 docs/burst.py < build/burst.csv | diff - docs/burst.svg

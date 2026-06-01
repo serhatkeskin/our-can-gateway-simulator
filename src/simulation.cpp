@@ -2,10 +2,11 @@
 
 #include <algorithm>
 #include <deque>
+#include <functional>
 #include <limits>
 #include <queue>
 #include <stdexcept>
-#include <tuple>
+#include <utility>
 
 namespace gateway {
 namespace {
@@ -43,6 +44,8 @@ void validate(const std::vector<Release> &traffic, Time window) {
     Time last = 0;
     for (const auto &release : traffic) {
         const auto &f = release.frame;
+        if (f.bus != Bus::body && f.bus != Bus::powertrain)
+            throw std::invalid_argument("Invalid bus");
         if (release.at < last || release.at >= window)
             throw std::invalid_argument("Releases must be ordered within the window");
         if ((f.bus == Bus::body && f.id == 0x320) || (f.bus == Bus::powertrain && f.id == 0x180))

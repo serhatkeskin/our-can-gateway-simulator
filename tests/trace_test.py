@@ -1,4 +1,5 @@
 """Reconcile CLI output with an independent bit-string model and interval accounting."""
+
 import csv
 import math
 import subprocess
@@ -33,8 +34,8 @@ def occupied_bits(identifier, data):
 def envelope(identifier, data, counter):
     payload = data + bytes([counter])
     stream = identifier.to_bytes(2, "big") + bytes([len(payload) + 1]) + payload
-    register = (0xff << (8 * len(stream))) ^ (int.from_bytes(stream, "big") << 8)
-    return payload + bytes([remainder(register, 0x11d) ^ 0xff])
+    register = (0xFF << (8 * len(stream))) ^ (int.from_bytes(stream, "big") << 8)
+    return payload + bytes([remainder(register, 0x11D) ^ 0xFF])
 
 
 class TraceTest(unittest.TestCase):
@@ -45,7 +46,9 @@ class TraceTest(unittest.TestCase):
 
     def replay(self, name):
         path = SCENARIOS / (name + ".can")
-        result = subprocess.run([EXE, path, self.trace], capture_output=True, text=True, check=True)
+        result = subprocess.run(
+            [EXE, path, self.trace], capture_output=True, text=True, check=True
+        )
         with self.trace.open() as file:
             rows = list(csv.DictReader(file))
         lines = result.stdout.splitlines()
@@ -64,7 +67,9 @@ class TraceTest(unittest.TestCase):
             self.assertLessEqual(release, int(row["src_sof_us"]))
             for side in ("src_", "dst_"):
                 if side == "dst_" and row["status"] != "delivered":
-                    self.assertFalse(any(v for k, v in row.items() if k.startswith("dst_")))
+                    self.assertFalse(
+                        any(v for k, v in row.items() if k.startswith("dst_"))
+                    )
                     self.assertFalse(row["latency_us"] or row["wait_us"])
                     continue
                 bus = row[side + "bus"]
@@ -84,9 +89,14 @@ class TraceTest(unittest.TestCase):
                     target, signals = 0x320, bytes.fromhex("04D301")
                 else:
                     temp = (int(row["src_data"][:2], 16) - 40) * 10
-                    target, signals = 0x180, b"\x01" + temp.to_bytes(2, "little", signed=True)
+                    target, signals = (
+                        0x180,
+                        b"\x01" + temp.to_bytes(2, "little", signed=True),
+                    )
                 self.assertEqual(int(row["dst_id"], 16), target)
-                self.assertEqual(data, envelope(target, signals, len(delays[source]) % 16))
+                self.assertEqual(
+                    data, envelope(target, signals, len(delays[source]) % 16)
+                )
                 latency = end - int(row["src_eof_us"])
                 delays[source].append(latency)
                 self.assertEqual(latency, int(row["latency_us"]))
@@ -106,12 +116,18 @@ class TraceTest(unittest.TestCase):
                 off += max(0, min(idle, window) - start)
             load, stats = [line.split() for line in lines if line.startswith(bus)]
             for got, expected in zip(load[1:], [off, on, on - off]):
-                self.assertAlmostEqual(float(got), expected * 100 / window, delta=0.000501)
+                self.assertAlmostEqual(
+                    float(got), expected * 100 / window, delta=0.000501
+                )
             samples = sorted(delays[bus])
             expected = [len(samples)]
             if samples:
-                expected += [samples[0], samples[math.ceil(len(samples)*.5)-1],
-                             samples[math.ceil(len(samples)*.95)-1], samples[-1]]
+                expected += [
+                    samples[0],
+                    samples[math.ceil(len(samples) * 0.5) - 1],
+                    samples[math.ceil(len(samples) * 0.95) - 1],
+                    samples[-1],
+                ]
             self.assertEqual(list(map(int, stats[3:])), expected)
         return counts
 
@@ -119,19 +135,40 @@ class TraceTest(unittest.TestCase):
         self.assertEqual(self.replay("commute"), {"delivered": 150, "filtered": 1400})
 
     def test_faults(self):
-        self.assertEqual(self.replay("faults"), dict(delivered=10, crc=1, stale=1,
-                        duplicate=1, gap=1, length=1, range=1, filtered=1))
+        self.assertEqual(
+            self.replay("faults"),
+            dict(
+                delivered=10,
+                crc=1,
+                stale=1,
+                duplicate=1,
+                gap=1,
+                length=1,
+                range=1,
+                filtered=1,
+            ),
+        )
 
     def test_burst(self):
-        self.assertEqual(self.replay("burst"), dict(delivered=29, filtered=14,
-                                                    overflow=7, expired=4))
+        self.assertEqual(
+            self.replay("burst"), dict(delivered=29, filtered=14, overflow=7, expired=4)
+        )
 
     def test_reject_invalid_traffic(self):
         path = self.trace.with_suffix(".can")
-        for line in ("0,0,body,320,raw,-", "0,0,powertrain,180,raw,-", "0,0,body,800,raw,-",
-                     "0,0,body,120,e2e:16,11", "5,0,body,111,raw,0", "0,0,body,123,raw,-0",
-                     "0,1,body,123,raw,001122334455667788", "0,0,cabin,123,raw,AB",
-                     "10,0,body,123,raw,AB", "-1,0,body,123,raw,AB", "0,0,body,123,unknown,12"):
+        for line in (
+            "0,0,body,320,raw,-",
+            "0,0,powertrain,180,raw,-",
+            "0,0,body,800,raw,-",
+            "0,0,body,120,e2e:16,11",
+            "5,0,body,111,raw,0",
+            "0,0,body,123,raw,-0",
+            "0,1,body,123,raw,001122334455667788",
+            "0,0,cabin,123,raw,AB",
+            "10,0,body,123,raw,AB",
+            "-1,0,body,123,raw,AB",
+            "0,0,body,123,unknown,12",
+        ):
             with self.subTest(line=line):
                 path.write_text("window_us=10\n" + line + "\n")
                 result = subprocess.run([EXE, path, self.trace], capture_output=True)

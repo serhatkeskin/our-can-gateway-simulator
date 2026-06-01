@@ -47,6 +47,29 @@ void routes() {
     CHECK(g.receive(protect(speed, 2), 9).output);
 }
 
+void signal_boundaries() {
+    Gateway g;
+    Frame fast{pt, 0x120, {0x30, 0x75, 0x28, 0x23, 0}};
+    auto max_speed = g.receive(protect(fast, 0), 0);
+    CHECK(max_speed.output && max_speed.output->data == Bytes({0x0b, 0xb8, 0}));
+    ++fast.data[0];
+    CHECK(g.receive(protect(fast, 1), 1).decision == Decision::range);
+    --fast.data[0];
+    ++fast.data[2];
+    CHECK(g.receive(protect(fast, 2), 2).decision == Decision::range);
+
+    auto cold = g.receive(protect({body, 0x250, {0, 0}}, 0), 3);
+    CHECK(cold.output && cold.output->data == Bytes({0, 0x70, 0xfe}));
+    auto hot = g.receive(protect({body, 0x250, {120, 7}}, 1), 4);
+    CHECK(hot.output && hot.output->data == Bytes({1, 0x20, 3}));
+    CHECK(g.receive(protect({body, 0x250, {121, 7}}, 2), 5).decision == Decision::range);
+    CHECK(g.receive(protect({body, 0x250, {120, 8}}, 3), 6).decision == Decision::range);
+
+    Frame reserved{body, 0x250, {35, 3, 0x14, crc8({2, 0x50, 4, 35, 3, 0x14})}};
+    CHECK(g.receive(reserved, 7).decision == Decision::format);
+    CHECK(g.receive(protect(climate, 4), 8).output);
+}
+
 void faults() {
     Gateway g;
     CHECK(g.receive(protect(speed, 2), 0).output);
@@ -69,6 +92,7 @@ void faults() {
 int main() try {
     wire_vectors();
     routes();
+    signal_boundaries();
     faults();
     return 0;
 } catch (const std::exception &e) {

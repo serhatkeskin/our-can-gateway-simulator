@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340">
+<title>Speed samples and body bus contention in the burst scenario</title>
+<rect width="1040" height="340" fill="#101d30" rx="14"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#f3f6fd">
+<text x="32" y="42" font-size="25" fill="#e1e9fa">Body bus contention</text>
+<text x="32" y="70" font-size="16" fill="#bdcbde">Each block spans SOF to EOF. Lines connect receipt of a speed sample to its transmission.</text>
+<path d="M156.0 106 V240" stroke="#304058"/>
+<text x="151.0" y="264" font-size="15" fill="#bdcbde">0</text>
+<path d="M226.0 106 V240" stroke="#304058"/>
+<text x="221.0" y="264" font-size="15" fill="#bdcbde">1</text>
+<path d="M296.0 106 V240" stroke="#304058"/>
+<text x="291.0" y="264" font-size="15" fill="#bdcbde">2</text>
+<path d="M366.0 106 V240" stroke="#304058"/>
+<text x="361.0" y="264" font-size="15" fill="#bdcbde">3</text>
+<path d="M436.0 106 V240" stroke="#304058"/>
+<text x="431.0" y="264" font-size="15" fill="#bdcbde">4</text>
+<path d="M506.00000000000006 106 V240" stroke="#304058"/>
+<text x="501.00000000000006" y="264" font-size="15" fill="#bdcbde">5</text>
+<path d="M576.0 106 V240" stroke="#304058"/>
+<text x="571.0" y="264" font-size="15" fill="#bdcbde">6</text>
+<path d="M646.0 106 V240" stroke="#304058"/>
+<text x="641.0" y="264" font-size="15" fill="#bdcbde">7</text>
+<path d="M716.0 106 V240" stroke="#304058"/>
+<text x="711.0" y="264" font-size="15" fill="#bdcbde">8</text>
+<path d="M786.0000000000001 106 V240" stroke="#304058"/>
+<text x="781.0000000000001" y="264" font-size="15" fill="#bdcbde">9</text>
+<path d="M856.0000000000001 106 V240" stroke="#304058"/>
+<text x="851.0000000000001" y="264" font-size="15" fill="#bdcbde">10</text>
+<path d="M926.0000000000001 106 V240" stroke="#304058"/>
+<text x="921.0000000000001" y="264" font-size="15" fill="#bdcbde">11</text>
+<path d="M996.0000000000001 106 V240" stroke="#304058"/>
+<text x="991.0000000000001" y="264" font-size="15" fill="#bdcbde">12</text>
+<text x="32" y="138" font-size="16" fill="#e1e9fa">Powertrain</text>
+<text x="32" y="159" font-size="14" fill="#a6bad7">0x120</text>
+<text x="32" y="214" font-size="16" fill="#e1e9fa">Body</text>
+<text x="32" y="235" font-size="14" fill="#a6bad7">0x010 / 0x320</text>
+<text x="32" y="264" font-size="15" fill="#bdcbde">Time (ms)</text>
+<rect x="156.00" y="116" width="14.70" height="28" rx="2" fill="#ffad69"/>
+<rect x="156.00" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="191.00" y="116" width="14.70" height="28" rx="2" fill="#ffad69"/>
+<rect x="191.56" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="226.00" y="116" width="14.84" height="28" rx="2" fill="#ffad69"/>
+<rect x="227.12" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="261.00" y="116" width="14.98" height="28" rx="2" fill="#ffad69"/>
+<rect x="262.68" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="296.00" y="116" width="14.70" height="28" rx="2" fill="#ee788c"/>
+<rect x="298.24" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="331.00" y="116" width="14.70" height="28" rx="2" fill="#ee788c"/>
+<rect x="333.80" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="366.00" y="116" width="14.70" height="28" rx="2" fill="#ee788c"/>
+<rect x="369.36" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="401.00" y="116" width="14.84" height="28" rx="2" fill="#ee788c"/>
+<rect x="404.92" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="436.00" y="116" width="14.70" height="28" rx="2" fill="#ee788c"/>
+<rect x="440.48" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="471.00" y="116" width="14.56" height="28" rx="2" fill="#ee788c"/>
+<rect x="476.04" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="506.00" y="116" width="14.56" height="28" rx="2" fill="#ee788c"/>
+<rect x="511.60" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="541.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="653.84" y="196" width="24.92" height="28" rx="2" fill="#5bdebb"/>
+<path d="M555.70 144 L653.84 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="547.16" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="576.00" y="116" width="14.56" height="28" rx="2" fill="#5bdebb"/>
+<rect x="679.60" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M590.56 144 L679.60 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="582.72" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="611.00" y="116" width="14.56" height="28" rx="2" fill="#5bdebb"/>
+<rect x="705.08" y="196" width="24.92" height="28" rx="2" fill="#5bdebb"/>
+<path d="M625.56 144 L705.08 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="618.28" y="196" width="34.72" height="28" rx="2" fill="#8ca7da"/>
+<rect x="646.00" y="116" width="14.56" height="28" rx="2" fill="#5bdebb"/>
+<rect x="730.84" y="196" width="24.92" height="28" rx="2" fill="#5bdebb"/>
+<path d="M660.56 144 L730.84 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="681.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="756.60" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M695.70 144 L756.60 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="716.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="782.08" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M730.70 144 L782.08 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="751.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="807.56" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M765.70 144 L807.56 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="786.00" y="116" width="14.84" height="28" rx="2" fill="#5bdebb"/>
+<rect x="833.04" y="196" width="24.92" height="28" rx="2" fill="#5bdebb"/>
+<path d="M800.84 144 L833.04 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="821.00" y="116" width="14.98" height="28" rx="2" fill="#5bdebb"/>
+<rect x="858.80" y="196" width="24.36" height="28" rx="2" fill="#5bdebb"/>
+<path d="M835.98 144 L858.80 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="856.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="884.00" y="196" width="24.36" height="28" rx="2" fill="#5bdebb"/>
+<path d="M870.70 144 L884.00 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="891.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="911.30" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M905.70 144 L911.30 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="926.00" y="116" width="14.70" height="28" rx="2" fill="#5bdebb"/>
+<rect x="946.30" y="196" width="24.64" height="28" rx="2" fill="#5bdebb"/>
+<path d="M940.70 144 L946.30 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="961.00" y="116" width="14.84" height="28" rx="2" fill="#5bdebb"/>
+<rect x="981.44" y="196" width="14.56" height="28" rx="2" fill="#5bdebb"/>
+<path d="M975.84 144 L981.44 196" stroke="#5bdebb" stroke-width="1.5"/>
+<rect x="32" y="298" width="14" height="14" rx="2" fill="#ffad69"/>
+<text x="56" y="311" font-size="16" fill="#e1e9fa">Expired</text>
+<rect x="214" y="298" width="14" height="14" rx="2" fill="#ee788c"/>
+<text x="238" y="311" font-size="16" fill="#e1e9fa">Queue full</text>
+<rect x="420" y="298" width="14" height="14" rx="2" fill="#5bdebb"/>
+<text x="444" y="311" font-size="16" fill="#e1e9fa">Forwarded speed</text>
+<rect x="705" y="298" width="14" height="14" rx="2" fill="#8ca7da"/>
+<text x="729" y="311" font-size="16" fill="#e1e9fa">Higher priority traffic</text>
+</g></svg>
